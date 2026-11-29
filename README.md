@@ -48,11 +48,21 @@ that belongs behind an automation. Prime the heater at the heater.
 
 ## Installation
 
-### HACS
+### HACS (one click)
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Menno000&repository=fdik_heater&category=integration)
+
+The button opens this repository straight in your own HACS. Click **Download**, then
+restart Home Assistant.
+
+<details>
+<summary>By hand, if the button does not work</summary>
 
 1. HACS → three dots → **Custom repositories**
 2. Repository `https://github.com/Menno000/fdik_heater`, category **Integration**
 3. Install, then restart Home Assistant.
+
+</details>
 
 ### Manual
 
