@@ -1,0 +1,44 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "FDIK diesel heater",
+        "description": "Pick your heater, or enter its Bluetooth address by hand. These heaters do not advertise a service UUID, so they are not always discovered automatically.",
+        "data": {
+          "address": "Bluetooth address"
+        }
+      },
+      "confirm": {
+        "title": "FDIK diesel heater",
+        "description": "Do you want to add {name} ({address})?"
+      }
+    },
+    "abort": {
+      "already_configured": "This heater has already been added."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": { "name": "Room temperature" },
+      "voltage": { "name": "Supply voltage" },
+      "heater_state": {
+        "name": "State",
+        "state": {
+          "off": "Off",
+          "heating": "Heating",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "unknown": "Unknown"
+        }
+      }
+    },
+    "button": {
+      "power": { "name": "Power" },
+      "up": { "name": "Up" },
+      "down": { "name": "Down" },
+      "manual_mode": { "name": "Manual mode" },
+      "thermostat_mode": { "name": "Thermostat mode" }
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "FDIK dieselkachel",
+        "description": "Kies de kachel, of vul het bluetooth-adres met de hand in. Deze kachels adverteren geen service-UUID, dus ze worden niet altijd vanzelf gevonden.",
+        "data": {
+          "address": "Bluetooth-adres"
+        }
+      },
+      "confirm": {
+        "title": "FDIK dieselkachel",
+        "description": "Wil je {name} ({address}) toevoegen?"
+      }
+    },
+    "abort": {
+      "already_configured": "Deze kachel is al toegevoegd."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "temperature": { "name": "Kamertemperatuur" },
+      "voltage": { "name": "Voedingsspanning" },
+      "heater_state": {
+        "name": "Toestand",
+        "state": {
+          "off": "Uit",
+          "heating": "Verwarmen",
+          "cooldown": "Uitblazen",
+          "ventilation": "Ventileren",
+          "unknown": "Onbekend"
+        }
+      }
+    },
+    "button": {
+      "power": { "name": "Aan/uit" },
+      "up": { "name": "Hoger" },
+      "down": { "name": "Lager" },
+      "manual_mode": { "name": "Handmatige stand" },
+      "thermostat_mode": { "name": "Constante temperatuur" }
+    }
+  }
+}
