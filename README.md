@@ -1,5 +1,9 @@
 # FDIK Diesel Heater — Home Assistant integration
 
+[![Validate](https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml/badge.svg)](https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml)
+[![hacs](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz)
+[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/mennomoon)
+
 Control and monitor Chinese diesel air heaters that use the **`com.xie.parkingheater`**
 app, over Bluetooth LE, locally, with no cloud.
 
@@ -91,6 +95,20 @@ hand — these heaters advertise no service UUID, so automatic discovery is not 
 Protocol reverse engineered from the unobfuscated `com.xie.parkingheater` APK and
 verified against real hardware over an ESPHome Bluetooth proxy. Full method and all
 measurements are in [PROTOCOL.md](PROTOCOL.md).
+
+## Support this work
+
+Nobody had documented this protocol. Finding the right app, pulling it apart and
+verifying every byte against a real heater took a full day, and the result is free for
+anyone with one of these heaters.
+
+If it saved you an afternoon, or got your heater into Home Assistant where it belongs,
+a coffee is genuinely appreciated:
+
+**[☕ Support on Ko-fi](https://ko-fi.com/mennomoon)**
+
+Found a heater this does not work with? Open an issue with the bytes — see
+[PROTOCOL.md](PROTOCOL.md) for what to capture. That helps just as much.
 
 ## License
 
