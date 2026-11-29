@@ -1,8 +1,25 @@
-# FDIK Diesel Heater — Home Assistant integration
+<h1 align="center">FDIK Diesel Heater — Home Assistant integration</h1>
 
-[![Validate](https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml/badge.svg)](https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml)
-[![hacs](https://img.shields.io/badge/HACS-custom-41BDF5.svg)](https://hacs.xyz)
-[![Ko-fi](https://img.shields.io/badge/Ko--fi-support-ff5e5b?logo=ko-fi&logoColor=white)](https://ko-fi.com/mennomoon)
+<p align="center">
+  <a href="https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml"><img src="https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-custom-41BDF5.svg" alt="HACS custom"></a>
+  <img src="https://img.shields.io/github/v/release/Menno000/fdik_heater" alt="Release">
+  <img src="https://img.shields.io/github/license/Menno000/fdik_heater" alt="License">
+</p>
+
+<p align="center">
+  <b>Nobody had documented this protocol. Now it is, and your heater works in Home Assistant.</b><br>
+  Tracking down the right app, pulling it apart and verifying every byte against a real
+  heater took a full day.<br>If that saved you one, a coffee keeps this going.
+</p>
+
+<p align="center">
+  <a href="https://ko-fi.com/mennomoon">
+    <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" alt="Buy Me a Coffee at ko-fi.com" height="64">
+  </a>
+</p>
+
+---
 
 Control and monitor Chinese diesel air heaters that use the **`com.xie.parkingheater`**
 app, over Bluetooth LE, locally, with no cloud.
@@ -98,14 +115,9 @@ measurements are in [PROTOCOL.md](PROTOCOL.md).
 
 ## Support this work
 
-Nobody had documented this protocol. Finding the right app, pulling it apart and
-verifying every byte against a real heater took a full day, and the result is free for
-anyone with one of these heaters.
-
-If it saved you an afternoon, or got your heater into Home Assistant where it belongs,
-a coffee is genuinely appreciated:
-
-**[☕ Support on Ko-fi](https://ko-fi.com/mennomoon)**
+<a href="https://ko-fi.com/mennomoon">
+  <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" alt="Buy Me a Coffee at ko-fi.com" height="56">
+</a>
 
 Found a heater this does not work with? Open an issue with the bytes — see
 [PROTOCOL.md](PROTOCOL.md) for what to capture. That helps just as much.
