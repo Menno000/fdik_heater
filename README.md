@@ -1,25 +1,32 @@
 <h1 align="center">FDIK Diesel Heater — Home Assistant integration</h1>
 
 <p align="center">
-  <a href="https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml"><img src="https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
-  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-custom-41BDF5.svg" alt="HACS custom"></a>
-  <img src="https://img.shields.io/github/v/release/Menno000/fdik_heater" alt="Release">
-  <img src="https://img.shields.io/github/license/Menno000/fdik_heater" alt="License">
+  <a href="https://ko-fi.com/mennomoon">
+    <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" alt="Buy Me a Coffee at ko-fi.com" height="80">
+  </a>
 </p>
 
 <p align="center">
   <b>Nobody had documented this protocol. Now it is, and your heater works in Home Assistant.</b><br>
   Tracking down the right app, pulling it apart and verifying every byte against a real
-  heater took a full day.<br>If that saved you one, a coffee keeps this going.
+  heater took a full day.<br>If that saved you one, a coffee keeps this going. ☕
 </p>
 
 <p align="center">
-  <a href="https://ko-fi.com/mennomoon">
-    <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" alt="Buy Me a Coffee at ko-fi.com" height="64">
-  </a>
+  <a href="https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml"><img src="https://github.com/Menno000/fdik_heater/actions/workflows/validate.yml/badge.svg" alt="Validate"></a>
+  <a href="https://hacs.xyz"><img src="https://img.shields.io/badge/HACS-default-41BDF5.svg" alt="HACS default"></a>
+  <img src="https://img.shields.io/github/v/release/Menno000/fdik_heater" alt="Release">
+  <img src="https://img.shields.io/github/license/Menno000/fdik_heater" alt="License">
 </p>
 
 ---
+
+> [!IMPORTANT]
+> **The heater accepts only one Bluetooth connection at a time.**
+> Your phone app and Home Assistant cannot be connected together. While the phone is
+> connected, the heater stops advertising and Home Assistant cannot reach it. Closing the
+> app is not always enough: on Android the app can keep the connection open in the
+> background. Force-stop the app, or turn Bluetooth off on the phone.
 
 Control and monitor Chinese diesel air heaters that use the **`com.xie.parkingheater`**
 app, over Bluetooth LE, locally, with no cloud.
@@ -27,7 +34,7 @@ app, over Bluetooth LE, locally, with no cloud.
 Developed against an **FDIK Air Parking Heater, Item No. A5.0** (12–24 V, 5 kW) that
 advertises as `Heater5025`.
 
-> **Why this exists.** This heater speaks a protocol that no existing project supports.
+> **Why this exists.** This heater speaks a protocol that no existing project supported.
 > The widely used [`diesel-heater-ble`](https://pypi.org/project/diesel-heater-ble/)
 > library implements an `AA55` variant that is **8 bytes and carries a PIN**. These
 > heaters use a **6-byte variant with no PIN**. Same two header bytes, completely
@@ -69,21 +76,17 @@ that belongs behind an automation. Prime the heater at the heater.
 
 ## Installation
 
-### HACS (one click)
+### HACS
+
+This integration is in the default HACS store.
+
+1. Open **HACS** in Home Assistant.
+2. Search for **FDIK Diesel Heater** and click **Download**.
+3. Restart Home Assistant.
+
+Or open it directly in your own HACS:
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=Menno000&repository=fdik_heater&category=integration)
-
-The button opens this repository straight in your own HACS. Click **Download**, then
-restart Home Assistant.
-
-<details>
-<summary>By hand, if the button does not work</summary>
-
-1. HACS → three dots → **Custom repositories**
-2. Repository `https://github.com/Menno000/fdik_heater`, category **Integration**
-3. Install, then restart Home Assistant.
-
-</details>
 
 ### Manual
 
@@ -92,6 +95,7 @@ directory and restart.
 
 ## Setup
 
+**First close the phone app** (see the note at the top), then:
 Settings → Devices & Services → **Add integration** → *FDIK Diesel Heater*.
 
 The heater is usually discovered by name. If it is not, enter the Bluetooth address by
@@ -99,9 +103,8 @@ hand — these heaters advertise no service UUID, so automatic discovery is not 
 
 ## Known limitations
 
-- **One connection at a time.** While your phone is connected, the heater stops
-  advertising entirely and Home Assistant cannot reach it. Closing the app is not always
-  enough; on Android the process can keep the GATT connection open.
+- **One connection at a time.** Phone app or Home Assistant, never both. See the note at
+  the top.
 - **Whole numbers only.** The protocol carries no decimals for temperature or voltage.
 - **No target temperature.** The protocol has relative up/down, not an absolute setpoint.
 - `AA55ED`, a third reply type the app knows about, has never been observed. If your
@@ -116,7 +119,7 @@ measurements are in [PROTOCOL.md](PROTOCOL.md).
 ## Support this work
 
 <a href="https://ko-fi.com/mennomoon">
-  <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" alt="Buy Me a Coffee at ko-fi.com" height="56">
+  <img src="https://storage.ko-fi.com/cdn/kofi3.png?v=3" alt="Buy Me a Coffee at ko-fi.com" height="64">
 </a>
 
 Found a heater this does not work with? Open an issue with the bytes — see
