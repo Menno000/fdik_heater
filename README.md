@@ -133,6 +133,13 @@ measurements are in [PROTOCOL.md](PROTOCOL.md).
 Found a heater this does not work with? Open an issue with the bytes — see
 [PROTOCOL.md](PROTOCOL.md) for what to capture. That helps just as much.
 
+## Supporters
+
+Thank you to everyone who has bought me a coffee. Supporters are listed here with the
+name they show publicly on Ko-fi.
+
+*No one yet. Be the first.*
+
 ## License
 
 MIT
