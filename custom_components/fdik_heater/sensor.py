@@ -16,7 +16,7 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import AddEntitiesCallback
 
 from . import FdikConfigEntry
-from .const import STATE_NAMES
+from .const import FAULT_NAMES, FAULT_NONE, MODE_NAMES, STATE_NAMES
 from .entity import FdikEntity
 
 
@@ -50,6 +50,34 @@ SENSORS: tuple[FdikSensorDescription, ...] = (
         device_class=SensorDeviceClass.ENUM,
         options=[*STATE_NAMES.values(), "unknown"],
         value=lambda d: d.get("state_name"),
+    ),
+    FdikSensorDescription(
+        key="mode",
+        translation_key="mode",
+        device_class=SensorDeviceClass.ENUM,
+        options=[*MODE_NAMES.values(), "unknown"],
+        value=lambda d: d.get("mode_name"),
+    ),
+    FdikSensorDescription(
+        key="level",
+        translation_key="level",
+        state_class=SensorStateClass.MEASUREMENT,
+        value=lambda d: d.get("level"),
+    ),
+    FdikSensorDescription(
+        key="target_temperature",
+        translation_key="target_temperature",
+        device_class=SensorDeviceClass.TEMPERATURE,
+        native_unit_of_measurement=UnitOfTemperature.CELSIUS,
+        # Alleen in thermostaatstand; in handmatige stand is er geen doel.
+        value=lambda d: d.get("target_temperature"),
+    ),
+    FdikSensorDescription(
+        key="fault",
+        translation_key="fault",
+        device_class=SensorDeviceClass.ENUM,
+        options=[FAULT_NONE, *FAULT_NAMES.values(), "unknown"],
+        value=lambda d: d.get("fault"),
     ),
 )
 

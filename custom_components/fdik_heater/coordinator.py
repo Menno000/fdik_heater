@@ -15,10 +15,13 @@ from homeassistant.core import HomeAssistant
 from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, UpdateFailed
 
 from .const import (
+    CMD_POWER,
     CMD_STATUS,
     DOMAIN,
+    FAULT_NONE,
     NOTIFY_UUID,
     RESPONSE_TIMEOUT,
+    STATE_HEATING,
     UPDATE_INTERVAL,
     WRITE_UUID,
     parse,
@@ -47,22 +50,35 @@ class FdikCoordinator(DataUpdateCoordinator[dict]):
         self._lock = asyncio.Lock()
         self._response: asyncio.Future[bytes] | None = None
         self._write_with_response = True
+        # Samengevoegde toestand uit alle frametypes. BD en DD wisselen elkaar af;
+        # elk frame werkt alleen zijn eigen velden bij, de rest blijft staan.
+        self._state: dict = {"fault": FAULT_NONE, "fault_code": None}
 
     # -- verbinding ---------------------------------------------------------
+
+    def _merge(self, fields: dict) -> None:
+        """Voeg de velden van één frame samen met de bekende toestand."""
+        self._state.update(fields)
+        # Een storing blijft staan tot de kachel weer gewoon verwarmt; zo mist
+        # een automatisering hem niet als het ED-frame maar één keer komt.
+        if fields.get("state") == STATE_HEATING and "fault_code" not in fields:
+            self._state["fault"] = FAULT_NONE
+            self._state["fault_code"] = None
 
     def _on_notify(self, _sender, data: bytearray) -> None:
         frame = bytes(data)
         _LOGGER.debug("[%s] ontvangen: %s", self.address, frame.hex())
-        if parse(frame) is None:
-            # De kachel stuurt ook bevestigingen (AA55DD) en een nog onbekend
-            # AA55ED-frame. Die mogen een lopende statusvraag niet beantwoorden,
-            # anders gaan alle entiteiten onterecht op onbeschikbaar.
-            _LOGGER.debug(
-                "[%s] geen statusframe, genegeerd: %s", self.address, frame.hex()
-            )
+        fields = parse(frame)
+        if fields is None:
+            _LOGGER.debug("[%s] onbekend frame, genegeerd: %s", self.address, frame.hex())
             return
+        self._merge(fields)
         if self._response is not None and not self._response.done():
+            # Een lopende statusvraag: die geeft de nieuwe toestand zelf door.
             self._response.set_result(frame)
+        elif "temperature" in self._state:
+            # Ongevraagd frame (bijv. een storing): meteen doorgeven.
+            self.async_set_updated_data(dict(self._state))
 
     async def _ensure_connected(self) -> BleakClient:
         if self._client is not None and self._client.is_connected:
@@ -158,17 +174,26 @@ class FdikCoordinator(DataUpdateCoordinator[dict]):
 
     async def async_send_command(self, frame: bytes) -> None:
         """Stuur een bedieningscommando en ververs daarna de status."""
+        if frame == CMD_POWER:
+            # Wie de kachel bewust aan- of uitzet, heeft een oude storing gezien.
+            self._state["fault"] = FAULT_NONE
+            self._state["fault_code"] = None
         await self._exchange(frame, expect_response=False)
         # De kachel heeft even nodig voordat de nieuwe toestand in de status staat.
         await asyncio.sleep(1.0)
         await self.async_request_refresh()
 
     async def _async_update_data(self) -> dict:
-        raw = await self._exchange(CMD_STATUS, expect_response=True)
-        parsed = parse(raw or b"")
-        if parsed is None:
-            raise UpdateFailed(f"Onbegrepen antwoord: {(raw or b'').hex()}")
-        return parsed
+        # De kachel antwoordt om de beurt met BD (status) en DD (modus/stand).
+        # Zolang er nog geen BD binnen is, wordt één keer extra gevraagd, zodat
+        # temperatuur en spanning al bij de eerste ronde gevuld zijn.
+        for _ in range(2):
+            raw = await self._exchange(CMD_STATUS, expect_response=True)
+            if parse(raw or b"") is None:
+                raise UpdateFailed(f"Onbegrepen antwoord: {(raw or b'').hex()}")
+            if "temperature" in self._state:
+                break
+        return dict(self._state)
 
     async def async_shutdown(self) -> None:
         await super().async_shutdown()

@@ -20,8 +20,12 @@
   },
   "entity": {
     "sensor": {
-      "temperature": { "name": "Room temperature" },
-      "voltage": { "name": "Supply voltage" },
+      "temperature": {
+        "name": "Room temperature"
+      },
+      "voltage": {
+        "name": "Supply voltage"
+      },
       "heater_state": {
         "name": "State",
         "state": {
@@ -31,14 +35,53 @@
           "ventilation": "Ventilation",
           "unknown": "Unknown"
         }
+      },
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "manual": "Manual",
+          "thermostat": "Thermostat",
+          "unknown": "Unknown"
+        }
+      },
+      "level": {
+        "name": "Level"
+      },
+      "target_temperature": {
+        "name": "Target temperature"
+      },
+      "fault": {
+        "name": "Fault",
+        "state": {
+          "none": "None",
+          "voltage": "Voltage fault",
+          "glow_plug": "Glow plug failure",
+          "fuel_pump": "Fuel pump failure",
+          "overheat": "Overheating",
+          "fan": "Fan fault",
+          "flameout": "Flameout",
+          "temp_sensor": "Temperature sensor fault",
+          "ignition_failed": "Ignition failed",
+          "unknown": "Unknown fault"
+        }
       }
     },
     "button": {
-      "power": { "name": "Power" },
-      "up": { "name": "Up" },
-      "down": { "name": "Down" },
-      "manual_mode": { "name": "Manual mode" },
-      "thermostat_mode": { "name": "Thermostat mode" }
+      "power": {
+        "name": "Power"
+      },
+      "up": {
+        "name": "Up"
+      },
+      "down": {
+        "name": "Down"
+      },
+      "manual_mode": {
+        "name": "Manual mode"
+      },
+      "thermostat_mode": {
+        "name": "Thermostat mode"
+      }
     }
   }
 }

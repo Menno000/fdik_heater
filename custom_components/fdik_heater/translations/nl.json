@@ -20,8 +20,12 @@
   },
   "entity": {
     "sensor": {
-      "temperature": { "name": "Kamertemperatuur" },
-      "voltage": { "name": "Voedingsspanning" },
+      "temperature": {
+        "name": "Kamertemperatuur"
+      },
+      "voltage": {
+        "name": "Voedingsspanning"
+      },
       "heater_state": {
         "name": "Toestand",
         "state": {
@@ -31,14 +35,53 @@
           "ventilation": "Ventileren",
           "unknown": "Onbekend"
         }
+      },
+      "mode": {
+        "name": "Modus",
+        "state": {
+          "manual": "Handmatig",
+          "thermostat": "Thermostaat",
+          "unknown": "Onbekend"
+        }
+      },
+      "level": {
+        "name": "Stand"
+      },
+      "target_temperature": {
+        "name": "Doeltemperatuur"
+      },
+      "fault": {
+        "name": "Storing",
+        "state": {
+          "none": "Geen",
+          "voltage": "Spanning afwijkend",
+          "glow_plug": "Gloeibougie defect",
+          "fuel_pump": "Brandstofpomp defect",
+          "overheat": "Te hoge temperatuur",
+          "fan": "Ventilator defect",
+          "flameout": "Vlam uit",
+          "temp_sensor": "Temperatuursensor defect",
+          "ignition_failed": "Ontsteking mislukt",
+          "unknown": "Onbekende storing"
+        }
       }
     },
     "button": {
-      "power": { "name": "Aan/uit" },
-      "up": { "name": "Hoger" },
-      "down": { "name": "Lager" },
-      "manual_mode": { "name": "Handmatige stand" },
-      "thermostat_mode": { "name": "Constante temperatuur" }
+      "power": {
+        "name": "Aan/uit"
+      },
+      "up": {
+        "name": "Hoger"
+      },
+      "down": {
+        "name": "Lager"
+      },
+      "manual_mode": {
+        "name": "Handmatige stand"
+      },
+      "thermostat_mode": {
+        "name": "Constante temperatuur"
+      }
     }
   }
 }

@@ -61,11 +61,33 @@ STATE_NAMES: Final[dict[int, str]] = {
 RUNNING_STATES: Final = (STATE_HEATING, STATE_COOLDOWN, STATE_VENTILATION)
 
 
-# Antwoordtypes. Alleen BD draagt de status; DD komt als bevestiging op een
-# bedieningscommando (gezien: aa55dd000303e2), ED is nog nooit waargenomen.
-REPLY_STATUS: Final = 0xBD
-REPLY_ACK: Final = 0xDD
-REPLY_UNKNOWN_ED: Final = 0xED
+# Antwoordtypes, uit MainActivity$mReceive$1.onReceive van de app.
+# Op de statusvraag antwoordt de kachel om de beurt met BD en DD (gemeten 01-12).
+REPLY_STATUS: Final = 0xBD  # AA 55 BD <toestand> <temp+30> <volt> CS
+REPLY_SETTING: Final = 0xDD  # AA 55 DD <modus> <waarde> <stand> CS
+REPLY_FAULT: Final = 0xED  # AA 55 ED <storingscode> .. .. CS
+
+# Modusbyte van het DD-frame.
+MODE_MANUAL: Final = 0x00  # 手动 shoudong, M-mode: waarde = stand
+MODE_THERMOSTAT: Final = 0x01  # 恒温 hengwen, TCT-mode: waarde = doeltemperatuur °C
+
+MODE_NAMES: Final[dict[int, str]] = {
+    MODE_MANUAL: "manual",
+    MODE_THERMOSTAT: "thermostat",
+}
+
+# Storingscodes van het ED-frame, met de tekst die de app erbij toont.
+FAULT_NONE: Final = "none"
+FAULT_NAMES: Final[dict[int, str]] = {
+    0x02: "voltage",  # 电压异常  Power fault
+    0x03: "glow_plug",  # 点火塞故障 Igniter failure
+    0x04: "fuel_pump",  # 油泵故障  Pump failure
+    0x05: "overheat",  # 高温报警  High temperature
+    0x06: "fan",  # 风机故障  Fan fault
+    0x08: "flameout",  # 熄火     Flameout
+    0x09: "temp_sensor",  # 传感器故障 Temperature sensor fault
+    0x0A: "ignition_failed",  # 点火失败  ignition failed
+}
 
 
 def is_valid(data: bytes) -> bool:
@@ -78,13 +100,35 @@ def is_valid(data: bytes) -> bool:
     )
 
 
-def parse(data: bytes) -> dict[str, int | str] | None:
-    """Ontleed een statusframe. Geeft None bij alles wat geen geldige status is."""
-    if not is_valid(data) or data[2] != REPLY_STATUS:
+def parse(data: bytes) -> dict[str, int | str | None] | None:
+    """Ontleed een antwoordframe tot de velden die het draagt.
+
+    Elk frametype levert alleen zijn eigen velden. De coordinator voegt ze samen,
+    zodat een DD-antwoord de kamertemperatuur uit het vorige BD-antwoord laat staan.
+    Geeft None bij een ongeldig of onbekend frame.
+    """
+    if not is_valid(data):
         return None
-    return {
-        "state": data[3],
-        "state_name": STATE_NAMES.get(data[3], "unknown"),
-        "temperature": data[4] - TEMP_OFFSET,
-        "voltage": data[5],
-    }
+    kind = data[2]
+    if kind == REPLY_STATUS:
+        return {
+            "state": data[3],
+            "state_name": STATE_NAMES.get(data[3], "unknown"),
+            "temperature": data[4] - TEMP_OFFSET,
+            "voltage": data[5],
+        }
+    if kind == REPLY_SETTING:
+        mode = data[3]
+        return {
+            "mode": mode,
+            "mode_name": MODE_NAMES.get(mode, "unknown"),
+            # In thermostaatstand is de waarde de doeltemperatuur, zonder offset.
+            "target_temperature": data[4] if mode == MODE_THERMOSTAT else None,
+            "level": data[5],
+        }
+    if kind == REPLY_FAULT:
+        return {
+            "fault_code": data[3],
+            "fault": FAULT_NAMES.get(data[3], "unknown"),
+        }
+    return None

@@ -3,42 +3,85 @@
     "flow_title": "{name}",
     "step": {
       "user": {
-        "title": "FDIK dieselkachel",
-        "description": "Kies de kachel, of vul het bluetooth-adres met de hand in. Deze kachels adverteren geen service-UUID, dus ze worden niet altijd vanzelf gevonden.",
+        "title": "FDIK diesel heater",
+        "description": "Pick your heater, or enter its Bluetooth address by hand. These heaters do not advertise a service UUID, so they are not always discovered automatically.",
         "data": {
-          "address": "Bluetooth-adres"
+          "address": "Bluetooth address"
         }
       },
       "confirm": {
-        "title": "FDIK dieselkachel",
-        "description": "Wil je {name} ({address}) toevoegen?"
+        "title": "FDIK diesel heater",
+        "description": "Do you want to add {name} ({address})?"
       }
     },
     "abort": {
-      "already_configured": "Deze kachel is al toegevoegd."
+      "already_configured": "This heater has already been added."
     }
   },
   "entity": {
     "sensor": {
-      "temperature": { "name": "Kamertemperatuur" },
-      "voltage": { "name": "Voedingsspanning" },
+      "temperature": {
+        "name": "Room temperature"
+      },
+      "voltage": {
+        "name": "Supply voltage"
+      },
       "heater_state": {
-        "name": "Toestand",
+        "name": "State",
         "state": {
-          "off": "Uit",
-          "heating": "Verwarmen",
-          "cooldown": "Uitblazen",
-          "ventilation": "Ventileren",
-          "unknown": "Onbekend"
+          "off": "Off",
+          "heating": "Heating",
+          "cooldown": "Cooldown",
+          "ventilation": "Ventilation",
+          "unknown": "Unknown"
+        }
+      },
+      "mode": {
+        "name": "Mode",
+        "state": {
+          "manual": "Manual",
+          "thermostat": "Thermostat",
+          "unknown": "Unknown"
+        }
+      },
+      "level": {
+        "name": "Level"
+      },
+      "target_temperature": {
+        "name": "Target temperature"
+      },
+      "fault": {
+        "name": "Fault",
+        "state": {
+          "none": "None",
+          "voltage": "Voltage fault",
+          "glow_plug": "Glow plug failure",
+          "fuel_pump": "Fuel pump failure",
+          "overheat": "Overheating",
+          "fan": "Fan fault",
+          "flameout": "Flameout",
+          "temp_sensor": "Temperature sensor fault",
+          "ignition_failed": "Ignition failed",
+          "unknown": "Unknown fault"
         }
       }
     },
     "button": {
-      "power": { "name": "Aan/uit" },
-      "up": { "name": "Hoger" },
-      "down": { "name": "Lager" },
-      "manual_mode": { "name": "Handmatige stand" },
-      "thermostat_mode": { "name": "Constante temperatuur" }
+      "power": {
+        "name": "Power"
+      },
+      "up": {
+        "name": "Up"
+      },
+      "down": {
+        "name": "Down"
+      },
+      "manual_mode": {
+        "name": "Manual mode"
+      },
+      "thermostat_mode": {
+        "name": "Thermostat mode"
+      }
     }
   }
 }
