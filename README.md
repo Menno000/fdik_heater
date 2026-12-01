@@ -59,6 +59,10 @@ this way:
 | Room temperature | whole degrees Celsius |
 | Supply voltage | whole volts |
 | State | off / heating / cooldown / ventilation |
+| Mode | manual / thermostat |
+| Level | 1–6, the H-number on the heater's display |
+| Target temperature | only in thermostat mode |
+| Fault | none, or what went wrong: ignition failed, flameout, glow plug, fuel pump, fan, overheating, voltage, temperature sensor |
 | Power button | the protocol only has a toggle, same as the panel and the app |
 | Up / Down | the app's **+** and **−** |
 | Manual mode | the app's *M-mode* |
@@ -106,9 +110,13 @@ hand — these heaters advertise no service UUID, so automatic discovery is not 
 - **One connection at a time.** Phone app or Home Assistant, never both. See the note at
   the top.
 - **Whole numbers only.** The protocol carries no decimals for temperature or voltage.
-- **No target temperature.** The protocol has relative up/down, not an absolute setpoint.
-- `AA55ED`, a third reply type the app knows about, has never been observed. If your
-  heater sends one, please open an issue with the bytes — see PROTOCOL.md.
+- **No absolute setpoint.** You can read the target temperature, but only change it with
+  up/down, the same as the panel and the app.
+- **No burner temperature.** The heater's own display shows it, but it is not sent over
+  Bluetooth. The app does not show it either.
+
+> **Tip:** the *Fault* sensor makes a good automation trigger, for example a phone
+> notification when ignition fails.
 
 ## Credits
 
