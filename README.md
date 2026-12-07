@@ -118,6 +118,14 @@ hand — these heaters advertise no service UUID, so automatic discovery is not 
 > **Tip:** the *Fault* sensor makes a good automation trigger, for example a phone
 > notification when ignition fails.
 
+## AI agent skill
+
+[`skills/fdik-heater-ble/SKILL.md`](skills/fdik-heater-ble/SKILL.md) packs the protocol,
+the safety rules and the known pitfalls into a skill for AI coding agents such as Claude
+Code, Codex and Cursor. Copy the `fdik-heater-ble` folder into your agent's skills
+directory (for Claude Code: `~/.claude/skills/` or `.claude/skills/` in a project) and
+the agent knows how to talk to the heater.
+
 ## Credits
 
 Protocol reverse engineered from the unobfuscated `com.xie.parkingheater` APK and
