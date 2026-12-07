@@ -1,0 +1,73 @@
+name: Release zip
+
+# Attaches fdik_heater.zip to a release. HACS installs from that zip
+# (zip_release in hacs.json), so GitHub counts every download per release.
+
+on:
+  release:
+    types: [published]
+  # Backfill: when this workflow or hacs.json lands on main, the latest
+  # release gets its zip too, so HACS never sees a release without one.
+  push:
+    branches: [main]
+    paths:
+      - hacs.json
+      - .github/workflows/release.yml
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Release tag to attach the zip to (e.g. v0.2.0)
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  zip:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Pick release tag
+        id: tag
+        run: |
+          case "${{ github.event_name }}" in
+            release)           TAG="${{ github.event.release.tag_name }}" ;;
+            workflow_dispatch) TAG="${{ inputs.tag }}" ;;
+            *)                 TAG="$(gh release view --json tagName --jq .tagName)" ;;
+          esac
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "Release: $TAG"
+
+      - name: Skip if the zip is already there
+        id: check
+        run: |
+          if gh release view "${{ steps.tag.outputs.tag }}" --json assets \
+               --jq '.assets[].name' | grep -qx fdik_heater.zip; then
+            echo "fdik_heater.zip already attached, nothing to do."
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.check.outputs.skip != 'true'
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+
+      - name: Check manifest version matches the tag
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          TAG="${{ steps.tag.outputs.tag }}"
+          VERSION="$(jq -r .version custom_components/fdik_heater/manifest.json)"
+          if [ "v$VERSION" != "$TAG" ] && [ "$VERSION" != "$TAG" ]; then
+            echo "::warning::manifest.json version $VERSION does not match tag $TAG"
+          fi
+
+      - name: Build and attach zip
+        if: steps.check.outputs.skip != 'true'
+        run: |
+          cd custom_components/fdik_heater
+          zip -r "$GITHUB_WORKSPACE/fdik_heater.zip" . -x '__pycache__/*'
+          cd "$GITHUB_WORKSPACE"
+          unzip -l fdik_heater.zip
+          gh release upload "${{ steps.tag.outputs.tag }}" fdik_heater.zip
